@@ -89,7 +89,7 @@ Reason: Formalize UEFI platform firmware boundaries, logical layering, component
 The Router OS project adopts EDK II as its UEFI platform firmware implementation architecture across multiple targets.
 
 Key decisions and repository ownership:
-1. `kimiusolover/router-edk2` is designated as a planned eighth component repository. The repository itself is not created in this change. EDK II firmware implementation must not be placed in any existing repository (e.g. `router-platform/edk2/`, `router-firmware/edk2/`, `router-packages/edk2/`, `router-upstream/platform/`).
+1. `systemwrt/router-edk2` is designated as a planned eighth component repository. The repository itself is not created in this change. EDK II firmware implementation must not be placed in any existing repository (e.g. `router-platform/edk2/`, `router-firmware/edk2/`, `router-packages/edk2/`, `router-upstream/platform/`).
 2. Component ownership:
    - `router-platform`: canonical owner of hardware facts, device identity, physical topology, pinouts, MTD/NVMEM boundaries, MAC/calibration locations, and partition preservation policies.
    - `router-upstream`: canonical owner of immutable upstream source identity, source locks, EDK II source revisions, archives, SHA-256 hashes, and toolchain provenance.
