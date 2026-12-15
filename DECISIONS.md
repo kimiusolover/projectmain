@@ -86,7 +86,7 @@ Status: accepted
 Decided: 2026-10-07
 Reason: Formalize UEFI platform firmware boundaries, logical layering, component ownership, and boot chain separation across multiple architectures without creating or modifying component repositories in this PR.
 
-The Router OS project adopts EDK II as its UEFI platform firmware implementation architecture across multiple targets.
+The SystemWrt project adopts EDK II as its UEFI platform firmware implementation architecture across multiple targets.
 
 Key decisions and repository ownership:
 1. `systemwrt/router-edk2` is designated as a planned eighth component repository. The repository itself is not created in this change. EDK II firmware implementation must not be placed in any existing repository (e.g. `router-platform/edk2/`, `router-firmware/edk2/`, `router-packages/edk2/`, `router-upstream/platform/`).

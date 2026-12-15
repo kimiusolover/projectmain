@@ -1,4 +1,4 @@
-# Router OS Architecture
+# SystemWrt Architecture
 
 Status: accepted
 Last reviewed: 2026-10-07

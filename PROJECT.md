@@ -1,9 +1,9 @@
-# Router OS Project Knowledge Base
+# SystemWrt Project Knowledge Base
 
 Status: accepted
 Last reviewed: 2026-10-07
 
-This directory is the curated, Markdown-first knowledge base for the Router OS repositories. It is intended for people and local LLM/RAG tools. It is not a firmware source tree, evidence store, or deployment authority.
+This directory is the curated, Markdown-first knowledge base for the SystemWrt repositories. It is intended for people and local LLM/RAG tools. It is not a firmware source tree, evidence store, or deployment authority.
 
 ## Read this first
 
@@ -25,7 +25,7 @@ Unknown, `unset`, `discovery`, `observed`, `unverified`, and `pending-verificati
 
 ## Project purpose
 
-Build an auditable Router OS ecosystem with reproducible host/CI builds, evidence-gated device support, safe update/recovery boundaries, and a fail-closed RF configuration path. The initial executable target is an `x86_64-qemu-uefi-preview`; AX23V work remains evidence-gated.
+Build an auditable SystemWrt ecosystem with reproducible host/CI builds, evidence-gated device support, safe update/recovery boundaries, and a fail-closed RF configuration path. The initial executable target is an `x86_64-qemu-uefi-preview`; AX23V work remains evidence-gated.
 
 ## Repository map
 
@@ -46,7 +46,7 @@ Related: [docs/knowledge/repositories.md](docs/knowledge/repositories.md).
 
 Status: accepted
 
-- QEMU/UEFI preview, cross-repository contracts, source-lock rules, and evidence-aware planners are foundations, not a released Router OS.
+- QEMU/UEFI preview, cross-repository contracts, source-lock rules, and evidence-aware planners are foundations, not a released SystemWrt.
 - `ax23v-v1` is distinct from Archer AX23 v1 and remains `discovery`.
 - No project-owned AX23V flashable image, hardware E2E, or RF transmit authorization exists.
 - The local LLM knowledge base should be indexed ahead of raw conversation archives. Archive conversations only as low-priority historical material.
