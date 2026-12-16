@@ -116,3 +116,54 @@ Key decisions and repository ownership:
    - Btrfs root is an OS filesystem policy, while SPI NOR / eMMC / NVMe / MTD layouts remain target-specific physical storage contracts owned canonically by `router-platform`.
 
 Related: [ARCHITECTURE.md](ARCHITECTURE.md), [docs/knowledge/repositories.md](docs/knowledge/repositories.md), [docs/knowledge/boot.md](docs/knowledge/boot.md), [docs/knowledge/edk2-mips-p0.md](docs/knowledge/edk2-mips-p0.md).
+
+## D-010: Image-based OS updates; pacman for additional packages from frozen snapshots
+
+Status: proposed
+Reason: The OS must remain a verified, atomically replaceable artifact (D-005),
+while additional packages still need dependency resolution and signed
+distribution. A rolling repository would reintroduce partial-upgrade risk;
+a release-frozen snapshot removes it structurally.
+
+SystemWrt separates OS updates from package management:
+
+1. The OS itself (kernel, systemd, core services, RF path) is updated only as
+   a signed whole image. x86_64 uses A/B slots with boot counting and
+   automatic rollback (systemd-sysupdate or equivalent); AX23V, whose
+   16 MiB SPI NOR cannot hold A/B slots, uses a signed sysupgrade-style
+   whole-image replacement that preserves only the CONFIG class. Individual
+   OS packages are never upgraded or removed on the device.
+2. Additional packages are managed with pacman, continuing the existing
+   preview work (`router-firmware/docs/qemu-pacman-proposal.md`,
+   `router-packages/packaging/build-preview-package`). The only configured
+   repository is the signed SystemWrt repository; upstream Arch repositories
+   are never enabled.
+3. The repository is frozen per release. A device may install additional
+   packages only from the snapshot that matches its installed OS image, so
+   the package database and the installed system always describe the same
+   release. There is no rolling channel on devices.
+4. Signature policy is `SigLevel = Required DatabaseRequired TrustedOnly`.
+   The keyring ships inside the OS image; devices do not add or trust keys
+   during normal operation. Package signing keys are separate from the
+   cosign release-signing identity.
+5. Additional packages install into a writable overlay/additional area, not
+   into the immutable OS tree. On Btrfs targets, alpm hooks take pre/post
+   transaction snapshots so a transaction can be rolled back. Package
+   scriptlets are prohibited by default; initialization is declarative via
+   systemd units, and alpm hooks are allowlisted.
+6. AX23V does not officially provide additional packages until the musl
+   pacman dependency closure is measured and shown to fit its storage
+   budget with evidence. Per-target package managers are not adopted;
+   recipes, signing, and repository generation stay unified.
+7. Repository generation and signing remain host/CI responsibilities
+   (`router-infra/package-repository`, to be implemented). A package is
+   publishable only when its source inputs are locked, its dependency
+   closure is verified, and its license is determined.
+
+This decision does not authorize a physical-PC image, an AX23V image, a
+flash operation, or RF transmission. Target readiness and evidence gates
+(D-001, D-002, D-008) are unchanged.
+
+Related: [ARCHITECTURE.md](ARCHITECTURE.md), [docs/knowledge/build.md](docs/knowledge/build.md),
+[docs/knowledge/storage.md](docs/knowledge/storage.md), `router-firmware/docs/qemu-pacman-proposal.md`,
+`router-packages/packaging/preview-package.ja.md`.
